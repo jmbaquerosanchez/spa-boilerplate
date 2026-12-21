@@ -1,0 +1,13 @@
+/* In the place of a line of text. Without it, the margins of the bar would stick out of it. */
+.text {
+  display: flow-root;
+}
+
+/* A grey bar in the place of a line of text. With its margins, it is as tall as the line. */
+.line {
+  width: 60%;
+  height: 0.75lh;
+  margin: 0.125lh auto;
+  border-radius: 0.25rem;
+  background-color: var(--color-placeholder);
+}

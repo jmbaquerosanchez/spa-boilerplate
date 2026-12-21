@@ -1,0 +1,16 @@
+# Generated
+dist
+playwright-report
+test-results
+package-lock.json
+skills-lock.json
+
+# Installed skills: rewritten whole when they are updated
+.agents
+.claude
+
+# Prettier pads the tables, so changing one cell would rewrite the whole table
+*.md
+
+# The responses of PokeAPI, as they are captured
+src/test/pokeapi/*.json

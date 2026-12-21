@@ -1,0 +1,25 @@
+{
+  "id": 122,
+  "name": "mr-mime",
+  "height": 13,
+  "weight": 545,
+  "types": [
+    {
+      "type": {
+        "name": "psychic"
+      }
+    },
+    {
+      "type": {
+        "name": "fairy"
+      }
+    }
+  ],
+  "sprites": {
+    "other": {
+      "official-artwork": {
+        "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/122.png"
+      }
+    }
+  }
+}

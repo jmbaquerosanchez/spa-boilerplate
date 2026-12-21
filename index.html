@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Setting: the language, the description and the title of the app. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Browse the first 151 Pokémon and see the details of each one."
+    />
+    <!-- Opens the connection before the JavaScript runs. Without crossorigin, fetch would not use it. -->
+    <link rel="preconnect" href="%VITE_API_URL%" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>spa-boilerplate</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

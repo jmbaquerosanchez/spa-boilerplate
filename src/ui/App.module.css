@@ -1,0 +1,7 @@
+.page {
+  max-width: 75rem;
+  margin-inline: auto;
+  padding-inline: var(--space-m);
+  /* Without it, the last cards touch the edge of the window and lose their shadow */
+  padding-block-end: var(--space-xl);
+}

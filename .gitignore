@@ -1,0 +1,8 @@
+# Dependencies and what the tools generate
+node_modules/
+dist/
+*.tsbuildinfo
+test-results/
+playwright-report/
+.lighthouseci/
+lighthouse-report/

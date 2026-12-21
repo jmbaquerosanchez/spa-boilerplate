@@ -1,0 +1,41 @@
+.card {
+  display: block;
+  padding: var(--space-m);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.card:hover {
+  text-decoration: none;
+}
+
+.image {
+  display: block;
+  width: 6rem;
+  height: 6rem;
+  margin: 0 auto var(--space-s);
+  /* What is seen until the image arrives */
+  background-color: var(--color-placeholder);
+  /* The sprites are pixel art: smoothed, they would look blurred */
+  image-rendering: pixelated;
+}
+
+/* All the cards are the same size: one line for the name and one for the number */
+.name {
+  margin: 0;
+  overflow: hidden;
+  font-weight: var(--font-weight-bold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card:hover .name {
+  text-decoration: underline;
+}
+
+.number {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-s);
+}
