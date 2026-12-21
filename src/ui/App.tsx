@@ -18,7 +18,9 @@ export function App() {
           <ViewFocusProvider>
             {/*
               Each path mounts its view anew. Otherwise, going from one Pokémon to another in the
-              history would keep the view, with the data of the first one.
+              history would keep the view, with the data of the first one. With nested routes, move
+              the key to the component that asks for the data: here it would also mount anew the
+              layout that they share.
             */}
             <Routes key={pathname}>
               <Route path="/" element={<PokemonListView />} />

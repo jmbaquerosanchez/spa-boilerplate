@@ -68,7 +68,9 @@ The pieces that a new project keeps:
 - **[`logError`](src/data/logError.ts)** is the only place that writes to the console. A view that receives `error` only shows a sentence.
 - **Two contexts**: [NavigationContext](src/ui/contexts/NavigationContext.tsx) knows whether a navigation is under way or a view is waiting for its data, which the indicator of the header shows; [ViewFocusContext](src/ui/contexts/ViewFocusContext.tsx) moves the focus to the heading of each new view, also when it has to wait for its data.
 - **[ViewHeading](src/ui/components/ViewHeading/ViewHeading.tsx)** is the heading of every view, which gives the page its title and receives the focus. **[NotFoundView](src/ui/views/NotFoundView/NotFoundView.tsx)** and **[ErrorMessage](src/ui/components/ErrorMessage/ErrorMessage.tsx)** cover a route that does not exist and a request that fails.
-- **Each path mounts its view anew** ([App.tsx](src/ui/App.tsx)), so a view whose path only changes its parameters starts over with its data.
+- **Each path mounts its view anew** ([App.tsx](src/ui/App.tsx)), so a view whose path only changes its parameters starts over with its data. The `key` of `<Routes>` does it, and it has two limits:
+  - **Nested routes**: the layout that they share would also start over, and lose its state. There, move the `key` to the component that asks for the data.
+  - **The query string**: the `key` only looks at the path. A component whose data depend on `?page=2` needs a `key` of its own with that value.
 
 ### Quality criteria
 
