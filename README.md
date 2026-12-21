@@ -175,8 +175,8 @@ Each value that a new project may want to change carries `Setting:` in a comment
 | Images requested without waiting | [PokemonListView.tsx](src/ui/views/PokemonListView/PokemonListView.tsx) | Those that fit on the first desktop screen |
 | Narrowest width | The `mobile` project of [playwright.config.ts](playwright.config.ts) | 320 pixels |
 | Node | [.nvmrc](.nvmrc) and `engines` in [package.json](package.json) (only listed here) | 26 |
-| Address of the API | [.env](.env), and `connect-src` in [vercel.json](vercel.json) (only listed here) | `https://pokeapi.co/api/v2` |
-| Hosts of the images | `img-src` in [vercel.json](vercel.json) (only listed here) | `https://raw.githubusercontent.com` |
+| Address of the API | [.env](.env), `apiUrl` in [handlers.ts](src/test/handlers.ts) for the tests, and `connect-src` in [vercel.json](vercel.json) (only listed here) | `https://pokeapi.co/api/v2` |
+| Host of the images | `imagesUrl` in [handlers.ts](src/test/handlers.ts) for the tests, and `img-src` in [vercel.json](vercel.json) (only listed here) | `https://raw.githubusercontent.com` |
 | Language, description and title | [index.html](index.html) | English, and the name of the app |
 | Palette, spacings and typography | The variables of [src/ui/global.css](src/ui/global.css) | Reds on white, with the colours of text above 4.5:1, and the fonts of the system |
 | Style of the code | [prettier.config.js](prettier.config.js) | Prettier's, with single quotes |
@@ -233,8 +233,8 @@ The example is everything that names Pokémon. To replace it with the first view
 | Views and components | `PokemonListView`, `PokemonView`, `PokemonCard` and `PokemonCardSkeleton` in [src/ui](src/ui/), and the routes of [App.tsx](src/ui/App.tsx) |
 | Fixed responses | [src/test/pokeapi](src/test/pokeapi/), the handlers of [src/test/handlers.ts](src/test/handlers.ts), and the folder of the responses in [.prettierignore](.prettierignore) |
 | Browser tests | `pokemonListView.spec.ts` and `pokemonView.spec.ts` in [e2e](e2e/), the table of views of [app.spec.ts](e2e/app.spec.ts), and the views of [navigation.spec.ts](e2e/navigation.spec.ts) |
-| Lighthouse | The audited views of [lighthouse/config.js](lighthouse/config.js), and the hosts of the API and of the images in [lighthouse/vite.config.ts](lighthouse/vite.config.ts) |
-| The API | `VITE_API_URL` in [.env](.env), and the content security policy of [vercel.json](vercel.json) |
+| Lighthouse | The audited views of [lighthouse/config.js](lighthouse/config.js) |
+| The API | `VITE_API_URL` in [.env](.env), the content security policy of [vercel.json](vercel.json), and `apiUrl` and `imagesUrl` in [handlers.ts](src/test/handlers.ts), where the tests that stay and Lighthouse read them |
 
 The tests of the pieces that stay, like [App.test.tsx](src/ui/App.test.tsx) for the indicator and the focus, use the example views to navigate: they only need the names of the new links and headings.
 

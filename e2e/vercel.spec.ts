@@ -1,4 +1,5 @@
 import { http, HttpResponse } from 'msw';
+import { apiUrl, imagesUrl } from '../src/test/handlers';
 import { expect, test } from './fixtures';
 
 test.describe('content security policy', () => {
@@ -124,35 +125,39 @@ test.describe('content security policy', () => {
   });
 
   test('requests for data reach the API', async ({ page, network }) => {
-    network.use(
-      http.get('https://pokeapi.co/api/v2/berry/1', () =>
-        HttpResponse.json({ id: 42 }),
-      ),
-    );
+    const url = `${apiUrl}/data`;
+    network.use(http.get(url, () => HttpResponse.json({ id: 42 })));
     await page.goto('/');
 
     const body = await page.evaluate(
-      async () =>
-        (
-          await fetch('https://pokeapi.co/api/v2/berry/1')
-        ).json() as Promise<unknown>,
+      async (url) => (await fetch(url)).json() as Promise<unknown>,
+      url,
     );
 
     expect(body).toEqual({ id: 42 });
   });
 
-  test('images load from the site of the sprites', async ({ page }) => {
+  test('images load from their host', async ({ page, network }) => {
+    const url = `${imagesUrl}/image.svg`;
+    const image =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="42" height="42"/>';
+    network.use(
+      http.get(url, () =>
+        HttpResponse.text(image, {
+          headers: { 'Content-Type': 'image/svg+xml' },
+        }),
+      ),
+    );
     await page.goto('/');
 
-    const width = await page.evaluate(async () => {
+    const width = await page.evaluate(async (url) => {
       const image = new Image();
-      image.src =
-        'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png';
+      image.src = url;
       await image.decode();
       return image.naturalWidth;
-    });
+    }, url);
 
-    expect(width).toBe(96);
+    expect(width).toBe(42);
   });
 });
 

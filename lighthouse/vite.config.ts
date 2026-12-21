@@ -1,11 +1,7 @@
 import { getResponse } from 'msw';
 import { mergeConfig, type Plugin } from 'vite';
-import { handlers } from '../src/test/handlers';
+import { apiUrl, handlers, imagesUrl } from '../src/test/handlers';
 import viteConfig from '../vite.config';
-
-/** The hosts of the API and of the images, which Lighthouse gets from here instead. */
-const api = 'pokeapi.co';
-const images = 'raw.githubusercontent.com';
 
 /**
  * Builds and serves the app for Lighthouse like in production, but with the fixed responses of the
@@ -13,19 +9,24 @@ const images = 'raw.githubusercontent.com';
  */
 export default mergeConfig(viteConfig, {
   define: {
-    'import.meta.env.VITE_API_URL': JSON.stringify(`/fixed/${api}/api/v2`),
+    'import.meta.env.VITE_API_URL': JSON.stringify(fixed(apiUrl)),
   },
   // Apart from dist, so that `npm run preview` never serves this build.
   build: { outDir: '.lighthouseci/dist' },
   plugins: [fixedImages(), fixedResponses()],
 });
 
+/** Where the preview server answers for `https://<host>/<path>`: `/fixed/<host>/<path>`. */
+function fixed(url: string) {
+  return url.replace('https://', '/fixed/');
+}
+
 /** The code builds the URL of some images itself, without reading it from a response. */
 function fixedImages(): Plugin {
   return {
     name: 'fixed-images',
     renderChunk: (code) =>
-      code.replaceAll(`https://${images}/`, `/fixed/${images}/`),
+      code.replaceAll(`${imagesUrl}/`, `${fixed(imagesUrl)}/`),
   };
 }
 
@@ -51,8 +52,8 @@ function fixedResponses(): Plugin {
             const body = await response.text();
             res.end(
               body.replaceAll(
-                `https://${images}/`,
-                `http://${req.headers.host ?? ''}/fixed/${images}/`,
+                `${imagesUrl}/`,
+                `http://${req.headers.host ?? ''}${fixed(imagesUrl)}/`,
               ),
             );
           })

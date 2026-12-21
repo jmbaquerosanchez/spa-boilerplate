@@ -3,9 +3,14 @@ import mrMime from './pokeapi/mrMime.json' with { type: 'json' };
 import pikachu from './pokeapi/pikachu.json' with { type: 'json' };
 import pokemonList from './pokeapi/pokemonList.json' with { type: 'json' };
 
-const api = 'https://pokeapi.co/api/v2';
+/**
+ * Setting: the address of the API and the host of its images, for the tests and Lighthouse. None of
+ * them writes the addresses again.
+ */
+export const apiUrl = 'https://pokeapi.co/api/v2';
+export const imagesUrl = 'https://raw.githubusercontent.com';
 
-export const pokemonListUrl = `${api}/pokemon?limit=151`;
+export const pokemonListUrl = `${apiUrl}/pokemon?limit=151`;
 
 /**
  * Matches the request for the list. With its URL as a text, MSW would not look at the parameters,
@@ -16,7 +21,7 @@ export function pokemonListRequest({ request }: { request: Request }) {
 }
 
 export function pokemonUrl(name: string) {
-  return `${api}/pokemon/${name}`;
+  return `${apiUrl}/pokemon/${name}`;
 }
 
 /**
@@ -53,13 +58,13 @@ export const handlers: RequestHandler[] = [
     HttpResponse.json({ status: 404, message: 'Not Found' }, { status: 404 }),
   ),
   http.get(
-    'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/*',
+    `${imagesUrl}/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/*`,
     () =>
       HttpResponse.text(artwork, {
         headers: { 'Content-Type': 'image/svg+xml' },
       }),
   ),
-  http.get('https://raw.githubusercontent.com/PokeAPI/sprites/*', () =>
+  http.get(`${imagesUrl}/PokeAPI/sprites/*`, () =>
     HttpResponse.arrayBuffer(sprite.buffer, {
       headers: { 'Content-Type': 'image/png' },
     }),

@@ -1,8 +1,9 @@
 import { http, HttpResponse } from 'msw';
 import { describe, expect, test } from 'vitest';
+import { apiUrl, imagesUrl } from './handlers';
 import { server } from './server';
 
-const unanswered = 'https://pokeapi.co/api/v2/berry/1';
+const unanswered = `${apiUrl}/unanswered`;
 
 describe('network guard', () => {
   test('a request gets its fixed response', async () => {
@@ -23,7 +24,7 @@ describe('network guard', () => {
   test.fails(
     'a request for an image without a fixed response also fails the test',
     async () => {
-      await fetch('https://pokeapi.co/cover.png').catch(() => undefined);
+      await fetch(`${imagesUrl}/unanswered.png`).catch(() => undefined);
     },
   );
 });

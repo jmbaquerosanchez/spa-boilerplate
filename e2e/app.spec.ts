@@ -4,6 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { delay, http, HttpResponse, type RequestHandler } from 'msw';
 import type { Page } from '@playwright/test';
 import {
+  apiUrl,
   pokemonListRequest,
   pokemonListUrl,
   pokemonUrl,
@@ -241,7 +242,7 @@ test('the connection with the API opens before the JavaScript runs, and the requ
   // Chrome does not connect in advance in the incognito profiles of the other tests.
   const context = await playwright.chromium.launchPersistentContext('', {
     args: [
-      `--host-resolver-rules=MAP pokeapi.co:443 127.0.0.1:${String(port)}`,
+      `--host-resolver-rules=MAP ${new URL(apiUrl).hostname}:443 127.0.0.1:${String(port)}`,
     ],
   });
   const page = await context.newPage();
