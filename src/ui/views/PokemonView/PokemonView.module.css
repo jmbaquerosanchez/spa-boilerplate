@@ -1,0 +1,37 @@
+.pokemon {
+  display: grid;
+  gap: var(--space-l);
+}
+
+@media (width >= 40rem) {
+  .pokemon {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.artwork {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 0.5rem;
+  /* What is seen until the image arrives */
+  background-color: var(--color-placeholder);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-s) var(--space-l);
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--color-text-muted);
+}
+
+.facts dd {
+  margin: 0;
+}

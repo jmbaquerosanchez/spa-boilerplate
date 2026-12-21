@@ -1,0 +1,26 @@
+.list {
+  display: grid;
+  /* As many columns as fit, from two on the narrowest screen */
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skeleton {
+  composes: list;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* All the cards at once, because one animation per card would cost more than one */
+  .skeleton {
+    animation: pulse 1s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.5;
+  }
+}

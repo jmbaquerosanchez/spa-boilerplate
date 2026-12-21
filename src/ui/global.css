@@ -1,0 +1,75 @@
+/* Setting: the palette, the spacings and the typography. Every other style takes them from here. */
+:root {
+  --color-background: #fff;
+  /* What is seen until the images arrive, and the bars of the skeleton */
+  --color-placeholder: #f3e9e9;
+  /* The three colours of text reach the 4.5:1 of WCAG 2.2 AA on the background */
+  --color-text: #222;
+  --color-text-muted: #75605f;
+  --color-link: #a8323a;
+  --color-border: #e2d3d3;
+
+  --shadow-card: 0 0.125rem 0.375rem rgb(0 0 0 / 20%);
+
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2rem;
+
+  /* System fonts: there is no web font whose arrival could move the content */
+  --font-family: system-ui, sans-serif;
+  --font-size-s: 0.875rem;
+  --font-size-m: 1rem;
+  --font-size-l: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-weight-bold: 700;
+  --line-height: 1.5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Keeps the content in place when going from a short view to a long one */
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-m);
+  line-height: var(--line-height);
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+/* For what only screen readers need */
+.visuallyHidden {
+  position: absolute;
+  /* stylelint-disable unit-allowed-list -- The smallest box a screen reader still reads, not a measure */
+  width: 1px;
+  height: 1px;
+  /* stylelint-enable unit-allowed-list */
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
